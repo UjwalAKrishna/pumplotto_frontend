@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Flippin' Fun Circus Carnival Design System */
+
+@layer base {
+  :root {
+    /* Flippin' Fun Color Palette - Pastel Cartoonish Version */
+    --banana-yellow: 45 70% 75%; /* Softer pastel yellow */
+    --circus-red: 15 65% 70%; /* Softer pastel red/orange */
+    --circus-blue: 225 60% 75%; /* Softer pastel blue */
+    --circus-dark: 0 0% 17%; /* #2a2a2a */
+    --banana-green: 135 50% 65%; /* Softer pastel green */
+    --circus-white: 60 9% 96%; /* #f5f5f5 */
+
+    /* Semantic Design Tokens */
+    --background: var(--banana-yellow);
+    --foreground: var(--circus-dark);
+
+    --card: var(--circus-white);
+    --card-foreground: var(--circus-dark);
+
+    --popover: var(--circus-white);
+    --popover-foreground: var(--circus-dark);
+
+    --primary: var(--circus-red);
+    --primary-foreground: var(--circus-white);
+
+    --secondary: var(--circus-blue);
+    --secondary-foreground: var(--circus-white);
+
+    --accent: var(--banana-green);
+    --accent-foreground: var(--circus-white);
+
+    --muted: 45 30% 85%;
+    --muted-foreground: var(--circus-dark);
+
+    --destructive: var(--circus-red);
+    --destructive-foreground: var(--circus-white);
+
+    --border: var(--circus-dark);
+    --input: var(--circus-white);
+    --ring: var(--circus-blue);
+
+    /* Flippin' Fun Gradients - Pastel Version */
+    --gradient-bg: linear-gradient(135deg, hsl(45 70% 75%), hsl(15 65% 70%));
+    --gradient-card: rgba(245, 245, 245, 0.9);
+    
+    /* Layered Circus Shadows - Pastel Version */
+    --shadow-circus: 10px 10px 0 hsl(225 60% 75%), 15px 15px 0 hsl(15 65% 70%);
+    --shadow-card: 8px 8px 0 hsl(225 60% 75%), 12px 12px 0 hsl(15 65% 70%);
+    --shadow-button: 4px 4px 0 hsl(225 60% 75%), 6px 6px 0 hsl(15 65% 70%);
+    
+    /* Animation Variables */
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --radius: 1rem;
+
+    --sidebar-background: var(--circus-white);
+    --sidebar-foreground: var(--circus-dark);
+    --sidebar-primary: var(--circus-blue);
+    --sidebar-primary-foreground: var(--circus-white);
+    --sidebar-accent: var(--banana-green);
+    --sidebar-accent-foreground: var(--circus-white);
+    --sidebar-border: var(--circus-dark);
+    --sidebar-ring: var(--circus-blue);
+  }
+
+  .dark {
+    /* Dark mode - keeping the same vibrant circus theme */
+    --background: var(--circus-dark);
+    --foreground: var(--circus-white);
+    --card: 0 0% 15%;
+    --card-foreground: var(--circus-white);
+    --popover: 0 0% 15%;
+    --popover-foreground: var(--circus-white);
+    --primary: var(--circus-red);
+    --primary-foreground: var(--circus-white);
+    --secondary: var(--circus-blue);
+    --secondary-foreground: var(--circus-white);
+    --muted: 0 0% 25%;
+    --muted-foreground: var(--circus-white);
+    --accent: var(--banana-green);
+    --accent-foreground: var(--circus-white);
+    --destructive: var(--circus-red);
+    --destructive-foreground: var(--circus-white);
+    --border: var(--circus-white);
+    --input: 0 0% 25%;
+    --ring: var(--circus-blue);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    background: var(--gradient-bg);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+}
+
+/* Flippin' Fun Circus Animations & Utility Classes */
+@layer utilities {
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-luckiest {
+    font-family: 'The Luckiest Guy', cursive;
+  }
+  
+  .gradient-bg {
+    background: var(--gradient-bg);
+  }
+  
+  /* Flippin' Fun Card with Layered Shadows & Backdrop Blur */
+  .circus-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+    border: 2px solid #2a2a2a;
+    transition: var(--transition-smooth);
+  }
+  
+  .circus-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 12px 12px 0 #3371ff, 18px 18px 0 #ff4141;
+  }
+  
+  /* Main Content Card - Compact Version */
+  .main-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-circus);
+    border: 3px solid #2a2a2a;
+    padding: 1.5rem;
+    transition: var(--transition-smooth);
+  }
+  
+  /* Button Styles with Layered Shadows */
+  .circus-button {
+    background: #ff4141;
+    color: #f5f5f5;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-button);
+    border: 2px solid #2a2a2a;
+    padding: 0.75rem 1.5rem;
+    font-family: 'The Luckiest Guy', cursive;
+    font-size: 1rem;
+    transition: var(--transition-bounce);
+    cursor: pointer;
+  }
+  
+  .circus-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0 #3371ff, 9px 9px 0 #ff4141;
+  }
+  
+  .circus-button:active {
+    transform: translateY(1px);
+    box-shadow: 2px 2px 0 #3371ff, 3px 3px 0 #ff4141;
+  }
+  
+  /* Flippin' Fun Title */
+  .circus-title {
+    font-family: 'The Luckiest Guy', cursive;
+    color: #2a2a2a;
+    text-shadow: 
+      3px 3px 0 #3371ff,
+      6px 6px 0 #ff4141;
+    letter-spacing: 0.05em;
+  }
+  
+  /* Animation Classes */
+  .dopamine-bounce {
+    animation: dopamine-bounce 0.6s var(--transition-bounce);
+  }
+  
+  .confetti-fall {
+    animation: confetti-fall 2s ease-out;
+  }
+  
+  .bounce-in {
+    animation: bounce-in 0.8s var(--transition-bounce);
+  }
+  
+  .lift-hover {
+    transition: var(--transition-smooth);
+  }
+  
+  .lift-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 12px 12px 0 #3371ff, 18px 18px 0 #ff4141;
+  }
+  
+  .casino-spin {
+    animation: casino-spin 4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  
+  .banana-spin {
+    animation: banana-spin 4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}
+
+@keyframes dopamine-bounce {
+  0% {
+    transform: translateY(-20px) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(5px) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg) scale(0.3);
+    opacity: 0.2;
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3) rotate(-10deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes casino-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1800deg); /* 5 full rotations */
+  }
+}
+
+@keyframes banana-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  70% {
+    transform: translate(-50%, -50%) rotate(2160deg); /* Fast spin */
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(2160deg); /* Settle */
+  }
+}
